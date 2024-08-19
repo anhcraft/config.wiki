@@ -12,7 +12,7 @@ Config is currently hosted in Jitpack: https://jitpack.io/#anhcraft/config/
 		<dependency>
 	    		<groupId>com.github.anhcraft.config</groupId>
 	    		<artifactId>config-core</artifactId>
-	    		<version>v2.0.0-beta.1</version>
+	    		<version>VERSION</version>
 		</dependency>
 	</dependencies>
 ```
