@@ -8,6 +8,7 @@ Config is a configuration toolkit that:
 ### Any libraries work similar to Config?
 - [Jackson](https://github.com/FasterXML/jackson): A well-known data-processing toolkit that supports configuration mapping
 - [Configurate](https://github.com/SpongePowered/Configurate): Another configuration library made by Sponge team
+- _and others..._
 
 ### What are the differences between Config and other libraries?
 - The core of Config does not support a specific configuration format (YAML, JSON, XML, etc). Instead, Config provides a generic support for 3rd libraries.
