@@ -1,3 +1,4 @@
+### What is Config?
 Config is a configuration toolkit that:
 - Provide advanced tools for configuration mapping
 - Provide a fully-featured configuration schematic API
