@@ -22,6 +22,12 @@
 - Normalizer and de-normalizer have settings on their behavior. A complete list of flags is [here](https://github.com/anhcraft/config/blob/main/core/src/main/java/dev/anhcraft/config/SettingFlag.java)
 - Config provides implicit name mapping to convert the name of a field to the name of a relevant property (by default, it is off). Configuration might use kebab-case for example, so you can customize the naming policy. Config **always** assume that you follow Java convention: naming **instance** fields in camelCase. A few naming policies are [built-in](https://github.com/anhcraft/config/blob/main/core/src/main/java/dev/anhcraft/config/NamingPolicy.java), but you can totally customize!
 
+### Schema and property
+- The schema depicts the structure of a class. The property depicts a specific field.
+- Config supports inheritance: The parent of a schema is similar to the superclass of the respective class
+- **Declared property list** contains declared fields only (no inherited)
+- **Effective property list** contains all fields declared and inherited since the root
+
 ### Normalize and de-normalize
 ```java
     // https://github.com/anhcraft/config/blob/main/example/src/main/java/Main.java
@@ -76,7 +82,7 @@ Position pos; // field name is "pos" and property name is "position", "p", "loca
 
 #### Property-field overriding
 - You can override previous property-field mapping. This is super helpful when you inherit a non-controllable class and want to:
-  + customize the field type from the superclass. **NOTE: Config does support inheritance xD**
+  + customize the field type from the superclass.
   + steal property access from a private field in the superclass
 ```java
 public class Warehouse {
@@ -94,7 +100,7 @@ public class CustomWarehouse extends Warehouse {
 - **Does Config support private fields?** Yes! In `Warehouse` schema, there are two properties, both belonging to `Warehouse`. In `CustomWarehouse` schema, the property `numOfPackages` belongs to the corresponding field in `CustomWarehouse`
 
 #### Exclude, Constant, Transient
-- When scanning a class's schema, static, transient and native fields are excluded by default. However, you can mark `@Exclude` to exclude the field explicitly.
+- When scanning a class's schema, static, transient and native fields are excluded by default. However, you can mark `@Exclude` to exclude the field explicitly without using those modifiers.
 - Use `@Constant` to prevent denormalization.
 - Use `@Transient` to prevent normalization.
 
