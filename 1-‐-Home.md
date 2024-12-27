@@ -10,12 +10,10 @@ Welcome to the **config** wiki!
 # Basic Features
 - Learn how to serialize and deserialize
 - Utilize common annotations
-- Examples
 
 # Advanced Features
-- Create custom type adapters
-- Create pre-processors and post-processors
-- Examples
+- Custom type adapters
+- Context
+- Pre-processors and post-processors
+- Polymorphism
 
-# Platforms
-- How to integrate Minecraft modding with this library
